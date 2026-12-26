@@ -1,7 +1,7 @@
 import type {Server} from 'node:http';
 import Express, {type Application} from 'express';
-import type {JwtPayload, SignOptions} from 'jsonwebtoken';
 import {sign as jwtSign} from 'jsonwebtoken';
+import type {JwtPayload, SignOptions} from 'jsonwebtoken';
 import {asn1, md, pki, util} from 'node-forge';
 
 const KEY_IDS = {

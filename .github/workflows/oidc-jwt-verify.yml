@@ -3,19 +3,19 @@ on:
   push:
     branches: [main]
     paths:
-      - "packages/oidc-jwt-verify/**"
-      - ".github/workflows/oidc-jwt-verify.yml"
-      - "package.json"
-      - "pnpm-lock.yaml"
-      - ".github/workflows/module.yml"
+      - 'packages/oidc-jwt-verify/**'
+      - '.github/workflows/oidc-jwt-verify.yml'
+      - 'package.json'
+      - 'pnpm-lock.yaml'
+      - '.github/workflows/module.yml'
   pull_request:
     branches: [main]
     paths:
-      - "packages/oidc-jwt-verify/**"
-      - ".github/workflows/oidc-jwt-verify.yml"
-      - "package.json"
-      - "pnpm-lock.yaml"
-      - ".github/workflows/module.yml"
+      - 'packages/oidc-jwt-verify/**'
+      - '.github/workflows/oidc-jwt-verify.yml'
+      - 'package.json'
+      - 'pnpm-lock.yaml'
+      - '.github/workflows/module.yml'
 
 permissions:
   id-token: write # Required for OIDC

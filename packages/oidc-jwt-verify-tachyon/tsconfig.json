@@ -6,5 +6,5 @@
   },
   "extends": "../../tsconfig.base.json",
   "include": ["src"],
-  "references": [{ "path": "../oidc-jwt-verify" }]
+  "references": [{"path": "../oidc-jwt-verify"}]
 }

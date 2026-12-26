@@ -18,7 +18,7 @@
     "default": "./dist/index.mjs"
   },
   "scripts": {
-    "build": "tsdown src/index.ts --format cjs,esm --dts --clean -c tsconfig.build.json",
+    "build": "tsdown src/index.ts --format cjs,esm --dts --clean --ts-config tsconfig.build.json",
     "validate": "tsc --noEmit"
   },
   "files": [

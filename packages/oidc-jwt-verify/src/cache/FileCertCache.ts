@@ -1,5 +1,5 @@
-import type {ILoggerLike} from '@luolapeikko/logger-type';
 import * as fs from 'fs';
+import type {ILoggerLike} from '@luolapeikko/logger-type';
 import type {CertRecords, CertRecordsSchema} from '../interfaces/CertRecords';
 import {CertCache} from './CertCache';
 

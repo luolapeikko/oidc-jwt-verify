@@ -23,18 +23,18 @@
 ```typescript
 // with Bearer header
 try {
-	const { body, isCached } = await jwtBearerVerify(req.headers.authorization, {
-		issuer: ["https://accounts.google.com"],
-		audience: ["0000000000.apps.googleusercontent.com"],
+	const {body, isCached} = await jwtBearerVerify(req.headers.authorization, {
+		issuer: ['https://accounts.google.com'],
+		audience: ['0000000000.apps.googleusercontent.com'],
 	});
 } catch (err) {
 	console.log(err);
 }
 // Or token only
 try {
-	const { body, isCached } = await jwtVerify(process.env.GOOGLE_ID_TOKEN, {
-		issuer: ["https://accounts.google.com"],
-		audience: ["0000000000.apps.googleusercontent.com"],
+	const {body, isCached} = await jwtVerify(process.env.GOOGLE_ID_TOKEN, {
+		issuer: ['https://accounts.google.com'],
+		audience: ['0000000000.apps.googleusercontent.com'],
 	});
 } catch (err) {
 	console.log(err);
@@ -51,53 +51,29 @@ const certCacheSchema = z.object({
 	certs: z.record(z.string(), z.record(z.string(), z.string())),
 	_ts: z.number(),
 }) satisfies StandardSchemaV1<unknown, CertRecords>;
-await useCache(
-	new FileCertCache({ fileName: "./certCache.json", schema: certCacheSchema }),
-);
+await useCache(new FileCertCache({fileName: './certCache.json', schema: certCacheSchema}));
 
 // or with Tachyon storage driver
 await useCache(
-	new TachyonCertCache(
-		new FileStorageDriver(
-			{ name: "FileCertCacheDriver", fileName: "./unitTestCache.json" },
-			certCacheBufferSerializer(certCacheSchema),
-		),
-	),
+	new TachyonCertCache(new FileStorageDriver({name: 'FileCertCacheDriver', fileName: './unitTestCache.json'}, certCacheBufferSerializer(certCacheSchema))),
 );
 ```
 
 ## Enable verified token persist caching (Tachyon storage driver with encryption)
 
 ```typescript
-import {
-	isRawJwtToken,
-	type RawJwtToken,
-	setTokenCache,
-} from "@luolapeikko/oidc-jwt-verify";
-import { buildTokenCacheBufferSerializer } from "@luolapeikko/oidc-jwt-verify-tachyon";
-import {
-	CryptoBufferProcessor,
-	FileStorageDriver,
-} from "tachyon-drive-node-fs";
-import { TachyonExpireCache } from "tachyon-expire-cache";
-import { z } from "zod";
+import {isRawJwtToken, type RawJwtToken, setTokenCache} from '@luolapeikko/oidc-jwt-verify';
+import {buildTokenCacheBufferSerializer} from '@luolapeikko/oidc-jwt-verify-tachyon';
+import {CryptoBufferProcessor, FileStorageDriver} from 'tachyon-drive-node-fs';
+import {TachyonExpireCache} from 'tachyon-expire-cache';
+import {z} from 'zod';
 
 const tokenBodySchema = z.object({}).loose(); // or build token payload schema
-const tokenCacheMapSchema = z.map(
-	z.string().refine(isRawJwtToken),
-	z.object({ expires: z.number(), data: tokenBodySchema }),
-);
+const tokenCacheMapSchema = z.map(z.string().refine(isRawJwtToken), z.object({expires: z.number(), data: tokenBodySchema}));
 const bufferSerializer = buildTokenCacheBufferSerializer(tokenCacheMapSchema);
 // const stringSerializer = buildTokenCacheStringSerializer(tokenCacheMapSchema); // if using string based Tachyon drivers
-const processor = new CryptoBufferProcessor(Buffer.from("some-secret-key"));
-const driver = new FileStorageDriver(
-	{ name: "TokenStorageDriver", fileName: "./tokenCache.aes" },
-	bufferSerializer,
-	processor,
-);
-const cache = new TachyonExpireCache<
-	z.infer<typeof tokenBodySchema>,
-	RawJwtToken
->({ name: "TachyonExpireCache" }, driver);
+const processor = new CryptoBufferProcessor(Buffer.from('some-secret-key'));
+const driver = new FileStorageDriver({name: 'TokenStorageDriver', fileName: './tokenCache.aes'}, bufferSerializer, processor);
+const cache = new TachyonExpireCache<z.infer<typeof tokenBodySchema>, RawJwtToken>({name: 'TachyonExpireCache'}, driver);
 setTokenCache(cache);
 ```
