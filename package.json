@@ -1,7 +1,7 @@
 {
   "$schema": "https://www.schemastore.org/package.json",
   "name": "oidc-jwt-verify-root",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "Root package for oidc-jwt-verify monorepo",
   "main": "index.js",
   "private": true,
