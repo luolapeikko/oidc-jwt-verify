@@ -98,6 +98,36 @@ function haveValidIssuer(decoded: null | jwt.Jwt, options: jwt.VerifyOptions): F
 }
 
 /**
+ * Resolves and maps errors thrown during JWT verification to known strict error types.
+ * @param err The error thrown during JWT verification
+ * @returns The handled error, which could be a known JWT error type {@link jwt.JsonWebTokenError}, {@link jwt.TokenExpiredError}, {@link jwt.NotBeforeError}, {@link JwtHeaderError} or a generic {@link TypeError} for unknown errors
+ * @example
+ * const result = await Result.tryPromise({
+ *   try: () => jwtVerify(token),
+ *   catch: handleVerifyError,
+ * });
+ * const effect = Effect.tryPromise({
+ *   try: () => jwtVerify(token),
+ *   catch: handleVerifyError,
+ * });
+ */
+export function handleVerifyError(err: unknown): jwt.JsonWebTokenError | jwt.TokenExpiredError | jwt.NotBeforeError | JwtHeaderError | TypeError {
+	if (err instanceof jwt.JsonWebTokenError) {
+		return err;
+	}
+	if (err instanceof jwt.TokenExpiredError) {
+		return err;
+	}
+	if (err instanceof jwt.NotBeforeError) {
+		return err;
+	}
+	if (err instanceof JwtHeaderError) {
+		return err;
+	}
+	return new TypeError(`Unknown verification error: ${JSON.stringify(err)}`);
+}
+
+/**
  * The response contains the decoded body and indicates whether it was returned from the cache.
  */
 export type JwtResponse<T extends object> = {body: T & jwt.JwtPayload; isCached: boolean};

@@ -188,6 +188,9 @@ importers:
       '@luolapeikko/logger-type':
         specifier: ^0.1.0
         version: 0.1.0
+      '@luolapeikko/result-option':
+        specifier: ^2.4.0
+        version: 2.4.0(core-result@0.0.2)
       '@types/express':
         specifier: ^5.0.6
         version: 5.0.6
@@ -206,6 +209,9 @@ importers:
       dotenv:
         specifier: ^18.0.10
         version: 18.0.10
+      effect:
+        specifier: ^4.2.2
+        version: 4.2.2
       express:
         specifier: ^5.3.0
         version: 5.3.0
@@ -1136,6 +1142,9 @@ packages:
 
   ee-first@1.1.1:
     resolution: {integrity: sha512-WMwm9LhRUo+WUaRN+vRuETqG89IgZphVSNkdFgeb6sS/E4OrDIN7t48CAewSHXc6C8lefD8KKfr5vY61brQlow==}
+
+  effect@4.2.2:
+    resolution: {integrity: sha512-iYBilUlMJY+NaRfUTB9XmljxG4Dm/q7NDTo6CP5qocYvB91+3XzcFtJnVxKHqU09HZ509TxPtQegXad6Uqnrpg==}
 
   empathic@2.1.0:
     resolution: {integrity: sha512-AnfC1ATldl49/cvZdLPDjBfrRNwbDO05aibiOtzQu3qtlbJtomNLhF30HEtn/7iBz50dlMECqATo3fG0LrdEgw==}
@@ -2496,6 +2505,8 @@ snapshots:
       safe-buffer: 5.2.1
 
   ee-first@1.1.1: {}
+
+  effect@4.2.2: {}
 
   empathic@2.1.0: {}
 

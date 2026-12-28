@@ -1,5 +1,7 @@
 import fs from 'node:fs';
+import {Result} from '@luolapeikko/result-option';
 import type {StandardSchemaV1} from '@standard-schema/spec';
+import {Effect} from 'effect';
 import {JsonWebTokenError, type Jwt, type JwtHeader, type JwtPayload, decode as jwtDecode, sign as jwtSign} from 'jsonwebtoken';
 import {afterAll, beforeAll, describe, expect, it} from 'vitest';
 import {z} from 'zod';
@@ -18,6 +20,7 @@ import {
 	setCertLoader,
 	testGetCache,
 	useCache,
+	handleVerifyError,
 } from '../src';
 import {getAzureAccessToken} from './lib/azure';
 import {getGoogleIdToken} from './lib/google';
@@ -98,6 +101,22 @@ describe('jwtUtil', () => {
 		it('should fail if auth type is not Bearer', async () => {
 			const test = jwtSign({}, 'test', {issuer: 'https://accounts.google.com'});
 			await expect(jwtVerify(`Basic ${test}`)).rejects.toEqual(new JwtHeaderError(`token header: Can't decode token`));
+		});
+		it('should fail if auth type is not Bearer using Result', async () => {
+			const test = jwtSign({}, 'test', {issuer: 'https://accounts.google.com'});
+			const result = await Result.tryPromise({
+				try: () => jwtVerify(`Basic ${test}`),
+				catch: handleVerifyError,
+			});
+			expect(result.err()).toEqual(new JwtHeaderError(`token header: Can't decode token`));
+		});
+		it('should fail if auth type is not Bearer using Effect', async () => {
+			const test = jwtSign({}, 'test', {issuer: 'https://accounts.google.com'});
+			const effect = Effect.tryPromise({
+				try: () => jwtVerify(`Basic ${test}`),
+				catch: handleVerifyError,
+			});
+			await expect(Effect.runPromise(effect)).rejects.toEqual(new JwtHeaderError(`token header: Can't decode token`));
 		});
 		it('should not load issuer certs if not allowed', async () => {
 			expect(jwtHaveIssuer('http://localhost:7836')).to.be.eq(false);
